@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('numero_de_telephone', 15)->nullable();
             $table->unsignedBigInteger('adressepostale_id')->nullable();
             $table->unsignedBigInteger('role_id');
-            $table->foreign('adressepostale_id')->references('id')->on('adresses_postales')->onDelete('set null');
+            $table->foreign('adressepostale_id')->references('id')->on('adresse_postale')->onDelete('set null');
             $table->foreign('role_id')->references('id')->on('roles')->onDelete('cascade');
             $table->timestamps();
         });
