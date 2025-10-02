@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('exercice_programme', function (Blueprint $table){
             $table->id();
             $table->integer('duree');
-            $table->foreignId('programme_id')->constrained('programmes');
-            $table->foreignId('exercice_id')->constrained('exercices');
+            $table->foreignId('programme_id')->constrained('programme');
+            $table->foreignId('exercice_id')->constrained('exercice');
         });
     }
 

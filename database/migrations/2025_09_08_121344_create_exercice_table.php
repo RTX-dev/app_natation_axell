@@ -6,25 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('programmes', function (Blueprint $table){
+        Schema::create('exercice', function (Blueprint $table) {
             $table->id();
-            $table->date('date_debut');
-            $table->date('date_fin');
-            $table->string('titre', 100);
+            $table->string('nom_exercice', 255);
+            $table->string('description', 255);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('programmes');
+        Schema::dropIfExists('exercice');
     }
 };

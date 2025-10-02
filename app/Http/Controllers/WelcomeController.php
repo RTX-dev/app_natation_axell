@@ -4,15 +4,15 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\test;
-use App\Models\Utilisateurs;
+use App\Models\Utilisateur;
 
 class WelcomeController extends Controller
 {
     function index()
     {
         // Récupère TOUS les utilisateurs
-        $utilisateurs = Utilisateurs::all();
+        $utilisateur = Utilisateur::all();
 
-        return view('Welcome', ["Utilisateurs" => $utilisateurs]);
+        return view('Welcome', ["Utilisateur" => $utilisateur]);
     }
 }

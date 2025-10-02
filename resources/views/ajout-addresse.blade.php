@@ -28,7 +28,6 @@
             </div>
         @endif
     </div>
-    @endif
     <form method="POST" action="/ajout-addresse">
         <ul>@csrf
             <li>

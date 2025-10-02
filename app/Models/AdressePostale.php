@@ -4,7 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class AdressesPostales extends Model
+class AdressePostale extends Model
 {
     protected $table = 'adresse_postale';
     protected $primaryKey = 'id';

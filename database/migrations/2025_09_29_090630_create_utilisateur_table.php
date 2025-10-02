@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('utilisateurs', function (Blueprint $table) {
+        Schema::create('utilisateur', function (Blueprint $table) {
             $table->id();
             $table->string('nom', 50);
             $table->string('prenom', 50);
@@ -21,7 +21,7 @@ return new class extends Migration
             $table->unsignedBigInteger('adressepostale_id')->nullable();
             $table->unsignedBigInteger('role_id');
             $table->foreign('adressepostale_id')->references('id')->on('adresse_postale')->onDelete('set null');
-            $table->foreign('role_id')->references('id')->on('roles')->onDelete('cascade');
+            $table->foreign('role_id')->references('id')->on('role')->onDelete('cascade');
             $table->timestamps();
         });
     }
@@ -31,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('utilisateurs');
+        Schema::dropIfExists('utilisateur');
     }
 };

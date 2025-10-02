@@ -107,7 +107,7 @@
 
         <div style="text-align: center;">
             <a href="ajout-addresse" class="cta-button">Ajouter une adresse</a>
-            <a href="ajout-exercice" class="cta-button">Ajouter un exercice</a>
+            <a href="ajout-programme" class="cta-button">Ajouter un programme</a>
         </div>
     </main>
 </body>

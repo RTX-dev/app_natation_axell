@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Http\Requests\AdresseRequest;
-use App\Models\AdressesPostales;
+use App\Models\AdressePostale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -20,7 +20,7 @@ class AdresseController extends Controller
     public function ajoutAdresse(AdresseRequest $request){
         $values = $request->all(); //renvoi tout les éléments du formulaire
         try{
-            AdressesPostales::create($values);
+            AdressePostale::create($values);
         }catch(\Exception $exeption){
             Log::error($exeption->getMessage());
             return redirect('/ajout-addresse') -> with('error', 'Erreur lors de l\'ajout de l\'adresse !');

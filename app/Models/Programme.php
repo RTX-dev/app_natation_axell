@@ -6,17 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Programme extends Model
 {
-    protected $table = 'exercices';
+    protected $table = 'programme'; // correspond à ta migration
     protected $primaryKey = 'id';
-    public $fillable = [
-        'nom_programme',
-        'nom_athlete',
-        'duree',
+    protected $fillable = [
+        'titre',
         'date_debut',
         'date_fin',
-        'type_exercice',
-        'objectifs',
-        'notes'
     ];
     public $timestamps = true;
+
+    public function exercices()
+    {
+        return $this->belongsToMany(Exercice::class);
+    }
 }
+
