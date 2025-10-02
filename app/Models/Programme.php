@@ -6,8 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Programme extends Model
 {
-    protected $table = 'programme';
+    protected $table = 'exercices';
     protected $primaryKey = 'id';
-    protected $fillable = ['date_debut', 'date_fin', 'titre'];
-    public $timestamps = ['created_at', 'updated_at'];
+    public $fillable = [
+        'nom_programme',
+        'nom_athlete',
+        'duree',
+        'date_debut',
+        'date_fin',
+        'type_exercice',
+        'objectifs',
+        'notes'
+    ];
+    public $timestamps = true;
 }

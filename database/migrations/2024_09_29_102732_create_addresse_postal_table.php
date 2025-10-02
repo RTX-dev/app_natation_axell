@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('numero_de_rue', 10);
             $table->string('nom_de_voie', 39);
-            $table->string('complement_adresse', 39)->nullable;
+            $table->string('complement_adresse', 39)->nullable();
             $table->string('code_postal', 5);
             $table->string('commune', 39);
             $table->timestamps();
