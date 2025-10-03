@@ -17,7 +17,7 @@ class Programme extends Model
 
     public function exercices()
     {
-        return $this->belongsToMany(Exercice::class);
+        return $this->belongsToMany(Exercice::class, 'exercices_programme', 'programme_id', 'exercices_id')
+            ->withPivot('duree');
     }
 }
-
