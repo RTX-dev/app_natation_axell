@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('programme', function (Blueprint $table){
+        Schema::create('programmes', function (Blueprint $table){
             $table->id();
             $table->date('date_debut');
             $table->date('date_fin');
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('programme');
+        Schema::dropIfExists('programmes');
     }
 };

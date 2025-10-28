@@ -11,17 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('exercices_programme', function (Blueprint $table){
+        Schema::create('exercice_programme', function (Blueprint $table){
             $table->id();
             $table->integer('duree');
-            $table->foreignId('programme_id')->constrained('programme');
-            $table->foreignId('exercices_id')->constrained('exercices');
+            $table->foreignId('programme_id')->constrained('programmes');
+            $table->foreignId('exercice_id')->constrained('exercices');
+            $table->timestamps();
         });
     }
 
 
     public function down(): void
     {
-        Schema::dropIfExists('exercices_programme');
+        Schema::dropIfExists('exercice_programme');
     }
 };

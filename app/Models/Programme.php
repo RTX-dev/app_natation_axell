@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Programme extends Model
 {
-    protected $table = 'programme'; // correspond à ta migration
+    protected $table = 'programmes'; // correspond à ta migration
     protected $primaryKey = 'id';
     protected $fillable = [
         'titre',
@@ -17,7 +17,7 @@ class Programme extends Model
 
     public function exercices()
     {
-        return $this->belongsToMany(Exercice::class, 'exercices_programme', 'programme_id', 'exercices_id')
+        return $this->belongsToMany(Exercice::class, 'exercice_programme', 'programme_id', 'exercice_id')
             ->withPivot('duree');
     }
 }

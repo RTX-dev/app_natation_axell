@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('adresse_postale', function (Blueprint $table) {
+        Schema::create('adresses', function (Blueprint $table) {
             $table->id();
-            $table->string('numero_de_rue', 10);
-            $table->string('nom_de_voie', 39);
+            $table->string('numero_rue', 10);
+            $table->string('nom_voie', 39);
             $table->string('complement_adresse', 39)->nullable();
             $table->string('code_postal', 5);
             $table->string('commune', 39);

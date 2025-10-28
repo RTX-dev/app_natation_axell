@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Support\Facades\Log;
 use App\Models\Role;
 use Illuminate\Console\Command;
 use Illuminate\console\view\components\TwoColumnDetail;
@@ -36,6 +37,7 @@ class CreateRole extends Command
                 '<fg=green;options=bold>ADDED</>'
                );
            } catch (\Exception $e) {
+            Log::error("Erreur lors de la création du rôle $role : " . $e->getMessage());
             with(new TwoColumnDetail($this->getOutput()))->render(
                 '<fg=yellow;options=bold>ROLE : </>' . $role,
                 '<fg=red;options=bold>EXISTE</>'
