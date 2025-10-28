@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Testing\Fluent\Concerns\Has;
 
 class Programme extends Model
 {
+    use HasFactory;
     protected $table = 'programmes'; // correspond à ta migration
     protected $primaryKey = 'id';
     protected $fillable = [

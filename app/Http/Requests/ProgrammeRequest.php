@@ -21,7 +21,7 @@ class ProgrammeRequest extends FormRequest
         ];
     }
 
-    public function message(): array
+    public function messages(): array
     {
         return [
             'titre.required' => 'Le nom du programme est obligatoire.',

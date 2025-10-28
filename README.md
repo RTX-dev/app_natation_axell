@@ -29,7 +29,7 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=nom_de_votre_base
-DB_USERNAME=votre_utilisateur
+DB_USERNAME=votre_user
 DB_PASSWORD=votre_mot_de_passe
 ```
 

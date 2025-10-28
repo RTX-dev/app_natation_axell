@@ -5,11 +5,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <link rel="stylesheet" href="{{ asset('css/form-programme.css') }}">
-    <title> ajout un utilisateur</title>
+    <title> ajout un user</title>
 </head>
 
 <body>
-    <h1>{{ isset($utilisateur) ? 'Modifier' : 'Ajouter' }} un utilisateur</h1>
+    <h1>{{ isset($user) ? 'Modifier' : 'Ajouter' }} un user</h1>
 
     @if (session('error'))
         <p>{{ session('error') }}</p>
@@ -27,33 +27,33 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ isset($utilisateur) ? '/modifier-utilisateur' : '/ajout-utilisateur' }}">
+    <form method="POST" action="{{ isset($user) ? '/modifier-user' : '/ajout-user' }}">
         @csrf
 
-        @if (isset($utilisateur))
-            <input type="hidden" name="utilisateur_id" value="{{ $utilisateur->id }}">
+        @if (isset($user))
+            <input type="hidden" name="user_id" value="{{ $user->id }}">
         @endif
 
         <ul>
             <li>
-                <label for="nom">Nom de l'utilisateur</label>
-                <input id="nom" type="text" name="nom" value="{{ old('nom', $utilisateur->nom ?? '') }}" />
+                <label for="nom">Nom de l'user</label>
+                <input id="nom" type="text" name="nom" value="{{ old('nom', $user->nom ?? '') }}" />
             </li>
             <li>
-                <label for="prenom">prenom de l'utilisateur</label>
+                <label for="prenom">prenom de l'user</label>
                 <input id="prenom" type="text" name="prenom"
-                    value="{{ old('prenom', $utilisateur->prenom ?? '') }}"
-                    value="{{ old('prenom', $utilisateur->prenom ?? '') }}" />
+                    value="{{ old('prenom', $user->prenom ?? '') }}"
+                    value="{{ old('prenom', $user->prenom ?? '') }}" />
             </li>
             <li>
-                <label for="email">Email de l'utilisateur</label>
+                <label for="email">Email de l'user</label>
                 <input id="email" type="email" name="email"
-                    value="{{ old('email', $utilisateur->email ?? '') }}" />
+                    value="{{ old('email', $user->email ?? '') }}" />
             </li>
             <li>
-                <label for="numero_de_telephone">Age de l'utilisateur</label>
+                <label for="numero_de_telephone">Age de l'user</label>
                 <input id="numero_de_telephone" type="number" name="numero_de_telephone"
-                    value="{{ old('numero_de_telephone', $utilisateur->numero_de_telephone ?? '') }}" />
+                    value="{{ old('numero_de_telephone', $user->numero_de_telephone ?? '') }}" />
             </li>
 
         </ul>
@@ -62,13 +62,13 @@
         <h2>Programmes</h2>
         <!-- Liste qui contiendra les li des exercices (existants + ajoutés dynamiquement) -->
         <ul id="liste-programmes">
-            @if (isset($utilisateur->programmes))
-                @foreach ($utilisateur->programme as $utilisateurProgramme)
+            @if (isset($user->programmes))
+                @foreach ($user->programme as $userProgramme)
                     <li class="exercice-item">
                         <select name="programmes[]">
                             @foreach ($programmes as $programme)
                                 <option value="{{ $programme->id }}"
-                                    {{ $programme->id == $utilisateurProgramme->id ? 'selected' : '' }}>
+                                    {{ $programme->id == $userProgramme->id ? 'selected' : '' }}>
                                     {{ $programme->titre }}
                                 </option>
                             @endforeach

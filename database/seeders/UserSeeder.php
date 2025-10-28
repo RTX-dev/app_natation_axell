@@ -4,20 +4,20 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Role;
 use Illuminate\Database\Seeder;
-use App\Models\Utilisateur;
+use App\Models\User;
 
-class UtilisateurSeeder extends Seeder
+class UserSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        Utilisateur::factory()->count(20)->create([
+        User::factory()->count(20)->create([
             'role_id'=> Role::where('nom', '=', 'Coach')->first()->id
         ]);
 
-        Utilisateur::factory()->count(20)->create([
+        User::factory()->count(20)->create([
             'role_id'=> Role::where('nom', '=', 'Sportif')->first()->id
         ]);
     }
