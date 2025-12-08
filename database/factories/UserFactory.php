@@ -28,9 +28,10 @@ class UserFactory extends Factory
             'name' => $this->faker->name(),
             'prenom' => $this->faker->lastname(),
             'email_verified_at' => now(),
+            'email' => $this->faker->unique()->email(),
             'password' => static::$password ??= Hash::make('password'),
-            'role_id' => Role::where('nom', 'sportif')->first()->id,
-            'remember_token' => Str::random(10),
+            'role_id' => Role::where('nom', 'Sportif')->first()->id,
+            'coatch_id' => null,
 
         ];
     }

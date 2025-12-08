@@ -17,8 +17,8 @@ class AdresseFactory extends Factory
     public function definition(): array
     {
         return [
-            'numero_de_rue' => $this->faker->numberBetween(1, 400),
-            'nom_de_voie' => $this->faker->streetName(),
+            'numero_rue' => $this->faker->numberBetween(1, 400),
+            'nom_voie' => $this->faker->streetName(),
             'code_postal' => str_pad(
                 $this->faker->numberBetween(10000, 99999),
                 5,

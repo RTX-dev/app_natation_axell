@@ -13,12 +13,21 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->count(20)->create([
-            'role_id'=> Role::where('nom', '=', 'Coach')->first()->id
+        User::factory()->count(2)->create([
+            'role_id'=> Role::where('nom', 'Coach')->first()->id
         ]);
 
-        User::factory()->count(20)->create([
+        User::factory()->count(2)->create([
             'role_id'=> Role::where('nom', '=', 'Sportif')->first()->id
         ]);
+
+        //crée 20 sportifs associer a un même coatch
+        $coatch = User::factory()->create(['role_id'=> Role::where('nom', 'Coach')->first()->id]);
+        User::factory()->count(20)->create([
+            'role_id'=> Role::where('nom', 'Sportif')->first()->id,
+            'coatch_id' => $coatch->id
+        ])
+        ;
     }
+
 }

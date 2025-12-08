@@ -14,15 +14,17 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name', 50);
-            $table->string('prenom', 50);
+            $table->string('prenom', 50)->nullable();
             $table->string('email', 100)->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('mot_de_passe');
+            $table->string('password');
             $table->string('numero_de_telephone', 15)->nullable();
             $table->unsignedBigInteger('adresse_id')->nullable();
+            $table->foreignId('coatch_id')->unsigned()->nullable();
             $table->unsignedBigInteger('role_id')->nullable();
             $table->foreign('adresse_id')->references('id')->on('adresses')->onDelete('set null');
             $table->foreign('role_id')->references('id')->on('roles')->onDelete('set null');
+            $table->foreign('coatch_id')->references('id')->on('users');
             $table->timestamps();
         });
 

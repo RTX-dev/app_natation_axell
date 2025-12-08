@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WelcomeController;
+use App\Http\Controllers\AdresseController;
+use App\Http\Controllers\ExerciceController;
+use App\Http\Controllers\ProgrammeController;
+use App\Http\Controllers\UserController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [WelcomeController::class, 'index']);
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -16,5 +19,21 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-
 require __DIR__.'/auth.php';
+
+Route::get('/ajout-adresse', [AdresseController::class, 'formAjoutAdresse'])
+    ->name('adresses.create');
+Route::post('/ajout-adresse', [AdresseController::class, 'ajoutAdresse'])
+    ->name('adresses.store');
+
+Route::get ('/ajout-exercice', [ExerciceController::class, 'formAjoutExercice']);
+Route::post('/ajout-exercice', [ExerciceController::class, 'ajoutExercice']);
+
+Route::get('/ajout-programme',[ProgrammeController::class, 'formAjoutProgramme']);
+Route::post('/ajout-programme', [ProgrammeController::class, 'ajoutProgramme']);
+
+Route::get('/modifier-programme/{id}',[ProgrammeController::class, 'formModifierProgramme']);
+Route::post('/modifier-programme',[ProgrammeController::class, 'ModifierProgramme']);
+
+Route::get('/utilisateur-programme',[UserController::class, 'formUtilisateurProgramme']);
+Route::post('/utilisateur-programme',[UserController::class, 'ajoutUtilisateurProgramme']);
