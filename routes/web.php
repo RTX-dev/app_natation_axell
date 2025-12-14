@@ -7,12 +7,13 @@ use App\Http\Controllers\AdresseController;
 use App\Http\Controllers\ExerciceController;
 use App\Http\Controllers\ProgrammeController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', [WelcomeController::class, 'index']);
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -37,3 +38,11 @@ Route::post('/modifier-programme',[ProgrammeController::class, 'ModifierProgramm
 
 Route::get('/utilisateur-programme',[UserController::class, 'formUtilisateurProgramme']);
 Route::post('/utilisateur-programme',[UserController::class, 'ajoutUtilisateurProgramme']);
+
+Route::get('/assigner-coach/{sportif}', [UserController::class, 'formAssignerCoach'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-coach');
+
+Route::post('/assigner-coach/{sportif}', [UserController::class, 'assignerCoach'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-coach.store');
