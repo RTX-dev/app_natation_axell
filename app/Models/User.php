@@ -31,4 +31,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(User::class, 'coatch_id');
     }
+
+    // ← AJOUTER CETTE RELATION
+    // Un user a plusieurs programmes
+    public function programmes()
+    {
+        return $this->belongsToMany(Programme::class, 'programme_user', 'user_id', 'programme_id')
+                    ->withTimestamps();
+    }
 }

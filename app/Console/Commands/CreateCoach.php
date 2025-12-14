@@ -33,7 +33,7 @@ class CreateCoach extends Command
                 'prenom' => 'Axel',
                 'email' => 'axel.leroy@mail.com',
                 'password' => bcrypt('password'),
-                'role_id' => 2, // Coach role
+                'role_id' => 1, // Coach role
             ]);
             with(new TwoColumnDetail($this->getOutput()))->render(
                 '<fg=yellow;options=bold>COACH : </>' . 'Axel Leroy',

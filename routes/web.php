@@ -12,14 +12,19 @@ use App\Http\Controllers\DashboardController;
 Route::get('/', [WelcomeController::class, 'index']);
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth', 'verified', 'role.redirect'])
     ->name('dashboard');
+
+Route::get('/dashboard-sportif', [DashboardController::class, 'dashboardSportif'])
+    ->middleware(['auth', 'verified', 'role.redirect'])
+    ->name('dashboard.sportif');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
 require __DIR__.'/auth.php';
 
 Route::get('/ajout-adresse', [AdresseController::class, 'formAjoutAdresse'])
@@ -46,3 +51,14 @@ Route::get('/assigner-coach/{sportif}', [UserController::class, 'formAssignerCoa
 Route::post('/assigner-coach/{sportif}', [UserController::class, 'assignerCoach'])
     ->middleware(['auth', 'verified'])
     ->name('sportif.assigner-coach.store');
+    Route::get('/assigner-programmes/{sportif}', [UserController::class, 'formAssignerProgrammes'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-programmes');
+
+Route::post('/assigner-programmes/{sportif}', [UserController::class, 'assignerProgrammes'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-programmes.store');
+
+Route::delete('/supprimer-sportif/{sportif}', [UserController::class, 'supprimerSportif'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.supprimer');

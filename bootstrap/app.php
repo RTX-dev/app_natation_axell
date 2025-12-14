@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Ajoute cette ligne pour enregistrer ton middleware
+        $middleware->alias([
+            'role.redirect' => \App\Http\Middleware\RedirectBasedOnRole::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

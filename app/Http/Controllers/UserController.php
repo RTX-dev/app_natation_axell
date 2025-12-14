@@ -79,4 +79,84 @@ class UserController extends Controller
                 ->with('error', 'Erreur lors de l\'assignation du coach !');
         }
     }
+
+    /**
+ * Supprimer un sportif
+ */
+public function supprimerSportif($id)
+{
+    try {
+        $sportif = User::findOrFail($id);
+
+        // Vérifier que c'est bien un sportif
+        if ($sportif->role->nom !== 'Sportif') {
+            return redirect()->route('dashboard')
+                ->with('error', 'Vous ne pouvez supprimer que des sportifs !');
+        }
+
+        $nom = $sportif->name . ' ' . $sportif->prenom;
+
+        // Supprimer le sportif (les programmes seront automatiquement détachés grâce à onDelete('cascade'))
+        $sportif->delete();
+
+        Log::info("Sportif supprimé", [
+            'sportif_id' => $id,
+            'nom' => $nom
+        ]);
+
+        return redirect()->route('dashboard')
+            ->with('success', "Le sportif $nom a été supprimé avec succès !");
+
+    } catch (\Exception $exception) {
+        Log::error('Erreur lors de la suppression du sportif : ' . $exception->getMessage());
+        return redirect()->back()
+            ->with('error', 'Erreur lors de la suppression du sportif !');
+    }
+}
+    /**
+ * Afficher le formulaire pour assigner des programmes à un sportif
+ */
+public function formAssignerProgrammes($id)
+{
+    $sportif = User::with('role', 'programmes')->findOrFail($id);
+
+    // Récupérer tous les programmes disponibles
+    $programmes = Programme::with('exercices')->get();
+
+    // IDs des programmes déjà assignés au sportif
+    $programmesAssignes = $sportif->programmes->pluck('id')->toArray();
+
+    return view('assigner-programmes', compact('sportif', 'programmes', 'programmesAssignes'));
+}
+
+/**
+ * Assigner des programmes à un sportif
+ */
+public function assignerProgrammes(Request $request, $id)
+{
+    $request->validate([
+        'programmes' => 'nullable|array',
+        'programmes.*' => 'exists:programmes,id'
+    ]);
+
+    try {
+        $sportif = User::findOrFail($id);
+
+        // Synchroniser les programmes (remplace les anciens par les nouveaux)
+        $sportif->programmes()->sync($request->programmes ?? []);
+
+        Log::info("Programmes assignés au sportif {$sportif->id}", [
+            'sportif' => $sportif->name,
+            'programmes' => $request->programmes
+        ]);
+
+        return redirect()->route('dashboard')
+            ->with('success', 'Programmes assignés avec succès !');
+
+    } catch (\Exception $exception) {
+        Log::error('Erreur lors de l\'assignation des programmes : ' . $exception->getMessage());
+        return redirect()->back()
+            ->with('error', 'Erreur lors de l\'assignation des programmes !');
+    }
+}
 }

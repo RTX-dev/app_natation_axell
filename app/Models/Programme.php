@@ -4,12 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Testing\Fluent\Concerns\Has;
 
 class Programme extends Model
 {
     use HasFactory;
-    protected $table = 'programmes'; // correspond à ta migration
+
+    protected $table = 'programmes';
     protected $primaryKey = 'id';
     protected $fillable = [
         'titre',
@@ -22,5 +22,13 @@ class Programme extends Model
     {
         return $this->belongsToMany(Exercice::class, 'exercice_programme', 'programme_id', 'exercice_id')
             ->withPivot('duree');
+    }
+
+    // ← AJOUTER CETTE RELATION
+    // Un programme peut être assigné à plusieurs users
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'programme_user', 'programme_id', 'user_id')
+                    ->withTimestamps();
     }
 }
