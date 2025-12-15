@@ -50,7 +50,7 @@
                                             </span>
                                         </div>
                                     </div>
-
+                                    
                                     {{-- Liste des sportifs du coach --}}
                                     @if($coach->sportifs->isNotEmpty())
                                         <div class="mt-3 pl-4 border-l-2 border-blue-300 dark:border-blue-600">
@@ -184,7 +184,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>

@@ -8,16 +8,24 @@ use Illuminate\Database\Eloquent\Model;
 class Exercice extends Model
 {
     use HasFactory;
+
     // Champs autorisés pour create() / update()
     protected $fillable = [
         'nom_exercice',
-        'description'
+        'duree',
+        'type_exercice',
+        'objectifs',
+        'notes',
+        'description',
     ];
-    use HasFactory;
 
     public function programmes()
     {
-        return $this->belongsToMany(Programme::class, 'exercice_programme', 'exercice_id', 'programme_id')
-                    ->withPivot('duree');
+        return $this->belongsToMany(
+            Programme::class,
+            'exercice_programme',
+            'exercice_id',
+            'programme_id'
+        )->withPivot('duree');
     }
 }

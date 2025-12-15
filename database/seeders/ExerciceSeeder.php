@@ -12,6 +12,6 @@ class ExerciceSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Exercice::factory()->count(50)->create();
+        \App\Models\Exercice::factory()->count(20)->create();
     }
 }

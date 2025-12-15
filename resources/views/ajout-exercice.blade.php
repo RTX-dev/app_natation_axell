@@ -30,28 +30,13 @@
     <form method="POST" action="/ajout-exercice">
         <ul>@csrf
             <li class="full-width">
-                <label for="nom_programme">Nom de l'exercice :</label>
-                <input type="text" id="nom_programme" name="nom_programme" required>
-            </li>
-
-            <li>
-                <label for="nom_athlete">Nom de l'athlète :</label>
-                <input type="text" id="nom_athlete" name="nom_athlete" required>
+                <label for="nom_exercice">Nom de l'exercice :</label>
+                <input type="text" id="nom_exercice" name="nom_exercice" required>
             </li>
 
             <li>
                 <label for="duree">Durée (minutes) :</label>
                 <input type="number" id="duree" name="duree" min="1" max="300">
-            </li>
-
-            <li>
-                <label for="date_debut">Date de début :</label>
-                <input type="date" id="date_debut" name="date_debut" required>
-            </li>
-
-            <li>
-                <label for="date_fin">Date de fin :</label>
-                <input type="date" id="date_fin" name="date_fin" required>
             </li>
 
             <li class="full-width">

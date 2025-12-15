@@ -24,8 +24,6 @@ class Programme extends Model
             ->withPivot('duree');
     }
 
-    // ← AJOUTER CETTE RELATION
-    // Un programme peut être assigné à plusieurs users
     public function users()
     {
         return $this->belongsToMany(User::class, 'programme_user', 'programme_id', 'user_id')
