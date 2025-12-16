@@ -16,6 +16,7 @@ return new class extends Migration
             $table->integer('duree');
             $table->foreignId('programme_id')->constrained('programmes');
             $table->foreignId('exercice_id')->constrained('exercices');
+            $table->timestamps();
         });
     }
 

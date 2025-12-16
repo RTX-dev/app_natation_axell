@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-use App\Models\AdressesPostales;
+use App\Models\Adresse;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +12,6 @@ class AdresseSeeder extends Seeder
      */
     public function run(): void
     {
-        AdressesPostales::factory()->count(50)->create();
+        Adresse::factory()->count(50)->create();
     }
 }

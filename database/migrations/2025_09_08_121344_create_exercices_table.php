@@ -10,14 +10,8 @@ return new class extends Migration
     {
         Schema::create('exercices', function (Blueprint $table) {
             $table->id();
-            $table->string('nom_programme', 255);
-            $table->string('nom_athlete', 255);
-            $table->integer('duree')->nullable();
-            $table->date('date_debut');
-            $table->date('date_fin');
-            $table->string('type_exercice', 100);
-            $table->text('objectifs');
-            $table->text('notes')->nullable();
+            $table->string('nom_exercice', 255);
+            $table->string('description', 255);
             $table->timestamps();
         });
     }

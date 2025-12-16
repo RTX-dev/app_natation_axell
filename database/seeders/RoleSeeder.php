@@ -14,9 +14,7 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        //ajout de données avec le QueryBuilder
-       // DB::table('roles')->insert(['nom' => 'coatch']);
-        //ajout de données avec le Model
-        Role::create(['nom' => 'sportif']);
+        Role::create(['nom' => 'Coach']);
+        Role::create(['nom' => 'Sportif']);
     }
 }
