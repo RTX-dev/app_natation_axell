@@ -12,6 +12,9 @@ class ProgrammeSeeder extends Seeder
 {
     public function run(): void
     {
+
+        Programme::factory()->count(5)->create();
+
         // Créer 5 programmes
         $programmes = Programme::factory()->count(5)->create();
 
@@ -24,7 +27,8 @@ class ProgrammeSeeder extends Seeder
 
             foreach ($exercicesAleatoires as $exercice) {
                 $programme->exercices()->attach($exercice->id, [
-                    'duree' => rand(10, 60) // Durée entre 10 et 60 minutes
+                    'ordre' => rand(1, 50), // Ordre aléatoire entre 1 et 100 exercices
+                    'duree_proposee' => rand(10, 60) // Durée entre 10 et 60 minutes
                 ]);
             }
         }

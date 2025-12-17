@@ -15,7 +15,6 @@ class ExerciceController extends Controller
     {
         return view('ajout-exercice');
     }
-
     /**
      * Enregistre un nouvel exercice en base de données
      */
@@ -28,10 +27,7 @@ class ExerciceController extends Controller
             return redirect('/ajout-exercice')
                 ->with('error', 'Erreur lors de l\'ajout de l\'exercice : ' . $exception->getMessage());
         }
-    
         return redirect('/ajout-exercice')
             ->with('success', 'Exercice ajouté avec succès !');
     }
-
-
 }

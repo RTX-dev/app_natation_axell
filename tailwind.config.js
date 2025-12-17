@@ -14,8 +14,15 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                deepblue: '#3A405A',
+                deepblueLight: '#99B2DD',
+                deepbeige: '#F9DEC9',
+                deepcoral: '#E9AFA3',
+              },
         },
     },
+
 
     plugins: [forms],
 };

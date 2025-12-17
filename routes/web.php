@@ -8,6 +8,7 @@ use App\Http\Controllers\ExerciceController;
 use App\Http\Controllers\ProgrammeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ConnectionLogController;
 
 Route::get('/', [WelcomeController::class, 'index']);
 
@@ -62,3 +63,7 @@ Route::post('/assigner-programmes/{sportif}', [UserController::class, 'assignerP
 Route::delete('/supprimer-sportif/{sportif}', [UserController::class, 'supprimerSportif'])
     ->middleware(['auth', 'verified'])
     ->name('sportif.supprimer');
+
+Route::get('/logs-connexion', [ConnectionLogController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('logs-connexion');
