@@ -64,7 +64,6 @@ Route::delete('/supprimer-sportif/{sportif}', [UserController::class, 'supprimer
     ->middleware(['auth', 'verified'])
     ->name('sportif.supprimer');
 
-// Logs de connexion
-Route::get('/connection-logs', [ConnectionLogController::class, 'index'])
+Route::get('/logs-connexion', [ConnectionLogController::class, 'index'])
     ->middleware(['auth', 'verified'])
-    ->name('connection.logs');
+    ->name('logs-connexion');

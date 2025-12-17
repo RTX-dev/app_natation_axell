@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('exercice_programme', function (Blueprint $table){
             $table->id();
-            $table->integer('duree');
+            $table->integer('ordre')->nullable();
+            $table->integer('duree_proposee');
+            $table->dateTime('heure_debut')->nullable();
+            $table->integer('duree_effectuee')->nullable();
             $table->foreignId('programme_id')->constrained('programmes');
             $table->foreignId('exercice_id')->constrained('exercices');
             $table->timestamps();
