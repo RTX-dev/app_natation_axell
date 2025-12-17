@@ -11,7 +11,7 @@
 </head>
 
 <body>
-    <h1>🏊 SWIMPRO COACH</h1>
+    <h1>DeepBlue</h1>
     <div class="alerte">
         @if (session('success'))
             <p>Les données ont bien été enregistré !</p>
