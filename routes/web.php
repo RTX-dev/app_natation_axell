@@ -1,14 +1,69 @@
 <?php
 
-use App\Http\Controllers\AdresseController;
-use App\Http\Controllers\ExerciceController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WelcomeController;
+use App\Http\Controllers\AdresseController;
+use App\Http\Controllers\ExerciceController;
+use App\Http\Controllers\ProgrammeController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ConnectionLogController;
 
 Route::get('/', [WelcomeController::class, 'index']);
 
-Route::get ('/ajout-addresse', [AdresseController::class, 'formAjoutAdresse']);
-Route::post('/ajout-addresse', [AdresseController::class, 'ajoutAdresse']);
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified', 'role.redirect'])
+    ->name('dashboard');
+
+Route::get('/dashboard-sportif', [DashboardController::class, 'dashboardSportif'])
+    ->middleware(['auth', 'verified', 'role.redirect'])
+    ->name('dashboard.sportif');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
+
+Route::get('/ajout-adresse', [AdresseController::class, 'formAjoutAdresse'])
+    ->name('adresses.create');
+Route::post('/ajout-adresse', [AdresseController::class, 'ajoutAdresse'])
+    ->name('adresses.store');
 
 Route::get ('/ajout-exercice', [ExerciceController::class, 'formAjoutExercice']);
 Route::post('/ajout-exercice', [ExerciceController::class, 'ajoutExercice']);
+
+Route::get('/ajout-programme',[ProgrammeController::class, 'formAjoutProgramme']);
+Route::post('/ajout-programme', [ProgrammeController::class, 'ajoutProgramme']);
+
+Route::get('/modifier-programme/{id}',[ProgrammeController::class, 'formModifierProgramme']);
+Route::post('/modifier-programme',[ProgrammeController::class, 'ModifierProgramme']);
+
+Route::get('/utilisateur-programme',[UserController::class, 'formUtilisateurProgramme']);
+Route::post('/utilisateur-programme',[UserController::class, 'ajoutUtilisateurProgramme']);
+
+Route::get('/assigner-coach/{sportif}', [UserController::class, 'formAssignerCoach'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-coach');
+
+Route::post('/assigner-coach/{sportif}', [UserController::class, 'assignerCoach'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-coach.store');
+    Route::get('/assigner-programmes/{sportif}', [UserController::class, 'formAssignerProgrammes'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-programmes');
+
+Route::post('/assigner-programmes/{sportif}', [UserController::class, 'assignerProgrammes'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.assigner-programmes.store');
+
+Route::delete('/supprimer-sportif/{sportif}', [UserController::class, 'supprimerSportif'])
+    ->middleware(['auth', 'verified'])
+    ->name('sportif.supprimer');
+
+Route::get('/logs-connexion', [ConnectionLogController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('logs-connexion');

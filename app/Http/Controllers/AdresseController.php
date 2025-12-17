@@ -2,30 +2,30 @@
 
 namespace App\Http\Controllers;
 use App\Http\Requests\AdresseRequest;
-use App\Models\AdressesPostales;
-use Illuminate\Http\Request;
+use App\Models\Adresse;
 use Illuminate\Support\Facades\Log;
 
 class AdresseController extends Controller
 {
-    // Ajouter une nouvelle adresse
     public function formAjoutAdresse()
     {
-        //affichage de la page du formulaire
-        return view('ajout-addresse');
+        return view('ajout-adresse');
     }
-    //request récupère les données du formulaire
 
+    public function ajoutAdresse(AdresseRequest $request)
+    {
+        try {
+            Adresse::create($request->validated());
 
-    public function ajoutAdresse(AdresseRequest $request){
-        $values = $request->all(); //renvoi tout les éléments du formulaire
-        try{
-            AdressesPostales::create($values);
-        }catch(\Exception $exeption){
-            Log::error($exeption->getMessage());
-            return redirect('/ajout-addresse') -> with('error', 'Erreur lors de l\'ajout de l\'adresse !');
+            return redirect()->route('adresses.create')
+                ->with('success', 'Adresse ajoutée avec succès !');
+
+        } catch(\Exception $exception) {
+            Log::error($exception->getMessage());
+
+            return redirect()->route('adresses.create')
+                ->with('error', 'Erreur lors de l\'ajout de l\'adresse !')
+                ->withInput();
         }
-        //redirection vers la page d'accueil
-        return redirect('/ajout-addresse') -> with('success', 'Adresse ajoutée avec succès !');
     }
 }
