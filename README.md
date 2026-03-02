@@ -4,9 +4,10 @@ Application, de suivi sportif à distance.
 - l'entraîneur peut ajouter des exercices, des programmes, et le sportif a son emploi du temps pour faire ses exercices.
 
 ## Prérequis
-- PHP 8.1 ou supérieur
+- PHP 8.2 ou supérieur
 - Composer
 - Xdebug
+@todo, ajouter npm
 
 # Instalation
  1 . Cloner le dépot: 
@@ -16,7 +17,7 @@ git clone https://github.com/axelleroy/NatationApp.git
 
 2 . Installer les dépendances PHP: 
 ```sh
-user composer install
+composer install
 ```
 3 . Copier le fichier d'environnement:
 ```sh
