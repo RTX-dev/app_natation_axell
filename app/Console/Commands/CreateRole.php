@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use Illuminate\Support\Facades\Log;
 use App\Models\Role;
 use Illuminate\Console\Command;
-use Illuminate\console\view\components\TwoColumnDetail;
+use Illuminate\Console\View\Components\TwoColumnDetail;
 
 class CreateRole extends Command
 {
@@ -28,14 +28,21 @@ class CreateRole extends Command
      */
     public function handle()
     {
-        $roles = ['Sportif', 'Coach'];
+        $roles=['Sportif', 'Coach'];
         foreach ($roles as $role) {
-            try {
-                Role::create(['nom' => $role]);
-                $this->info("ROLE : $role ADDED");
-            } catch (\Exception $e) {
-                $this->error("ROLE : $role EXISTE");
-            }
+           try {
+               Role::create(['nom'=>$role]);
+               with(new TwoColumnDetail($this->getOutput()))->render(
+                '<fg=yellow;options=bold>ROLE : </>' . $role,
+                '<fg=green;options=bold>ADDED</>'
+               );
+           } catch (\Exception $e) {
+            Log::error("Erreur lors de la création du rôle $role : " . $e->getMessage());
+            with(new TwoColumnDetail($this->getOutput()))->render(
+                '<fg=yellow;options=bold>ROLE : </>' . $role,
+                '<fg=red;options=bold>EXISTE</>'
+               );
+           }
         }
     }
 }
