@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\console\view\components\TwoColumnDetail;
+use Illuminate\Console\View\Components\TwoColumnDetail;
 
 class CreateCoach extends Command
 {
