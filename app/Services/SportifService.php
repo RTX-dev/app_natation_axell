@@ -22,7 +22,7 @@ class SportifService
         }
 
         // 3. On met à jour la relation (clé étrangère coatch_id)
-        $sportif->coatch_id = $coachId;
+        $sportif->coach_id = $coachId;
         $sportif->save(); // Sauvegarde en base de données
 
         // 4. On log l'action pour garder une trace

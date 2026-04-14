@@ -1,3 +1,113 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --color-navy:       #102542;
+    --color-coral:      #F87060;
+    --color-taupe:      #B3A394;
+    --color-white:      #FFFFFF;
+    --color-light:      #F5F3F0;
+    --color-primary:    var(--color-navy);
+    --color-accent:     var(--color-coral);
+    --color-muted:      var(--color-taupe);
+    --color-surface:    var(--color-white);
+    --color-background: var(--color-light);
+
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-6:  24px;
+    --space-8:  32px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    --radius-sm:   6px;
+    --radius-md:   8px;
+    --radius-lg:   12px;
+    --radius-xl:   16px;
+    --radius-pill: 9999px;
+
+    --shadow-sm: 0 1px 4px rgba(16,37,66,0.06);
+    --shadow-md: 0 4px 16px rgba(16,37,66,0.10);
+    --shadow-lg: 0 8px 32px rgba(16,37,66,0.14);
+
+    --transition-fast:   150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow:   400ms ease;
+}
+
+@layer base {
+    body {
+        background-color: #F5F3F0;
+        color: #102542;
+        line-height: 1.7;
+        font-family: 'DM Sans', system-ui, sans-serif;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center px-5 py-[10px] rounded-lg font-medium text-sm transition-colors duration-150 focus:outline-none;
+    }
+    .btn-primary {
+        @apply bg-navy text-white hover:bg-opacity-90;
+    }
+    .btn-secondary {
+        @apply bg-transparent text-navy border border-navy hover:bg-navy hover:text-white;
+    }
+    .btn-accent {
+        @apply bg-coral text-white hover:bg-opacity-90;
+    }
+    .btn:disabled {
+        @apply bg-light text-taupe cursor-not-allowed;
+    }
+
+    .card {
+        @apply bg-white border border-taupe/30 rounded-xl p-6 shadow-ds-sm;
+    }
+    .card-header {
+        @apply bg-navy text-white rounded-t-xl px-6 py-[14px];
+    }
+
+    .badge {
+        @apply bg-navy text-white rounded-full px-[10px] py-[3px] text-[11px] font-medium tracking-[0.08em];
+    }
+    .badge-accent {
+        @apply bg-coral text-white rounded-full px-[10px] py-[3px] text-[11px] font-medium tracking-[0.08em];
+    }
+    .badge-muted {
+        @apply bg-[#d4c9bc] text-navy rounded-full px-[10px] py-[3px] text-[11px] font-medium tracking-[0.08em];
+    }
+    .badge-outline {
+        @apply border border-navy text-navy bg-transparent rounded-full px-[10px] py-[3px] text-[11px] font-medium tracking-[0.08em];
+    }
+
+    .form-input {
+        @apply w-full border border-taupe rounded-lg px-[14px] py-[10px] text-[15px] text-navy bg-white
+               placeholder-taupe transition-all duration-150
+               focus:outline-none focus:border-navy focus:ring-0;
+        box-shadow: none;
+    }
+    .form-input:focus {
+        box-shadow: 0 0 0 3px rgba(16,37,66,0.08);
+    }
+    .form-input.error {
+        @apply border-coral;
+    }
+
+    .label {
+        @apply block text-[11px] font-medium text-taupe tracking-[0.08em] mb-2;
+    }
+}
+
+/* Waves animation kept as is */
+.waves {
+    position: relative;
+    width: 100%;
+    height: 15vh;
+    margin-bottom: -7px;
+    min-height: 100px;
+    max-height: 150px;
+}
