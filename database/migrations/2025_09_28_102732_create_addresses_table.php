@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('complement_adresse', 39)->nullable();
             $table->string('code_postal', 5);
             $table->string('commune', 39);
+            $table->decimal('longitude', 10, 7)->nullable();
+            $table->decimal('latitude', 10, 7)->nullable();
             $table->timestamps();
         });
     }

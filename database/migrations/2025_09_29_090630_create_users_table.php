@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::dropIfExists('users');
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name', 50);
@@ -20,11 +21,11 @@ return new class extends Migration
             $table->string('password');
             $table->string('numero_de_telephone', 15)->nullable();
             $table->unsignedBigInteger('adresse_id')->nullable();
-            $table->foreignId('coatch_id')->unsigned()->nullable();
+            $table->foreignId('coach_id')->unsigned()->nullable();
             $table->unsignedBigInteger('role_id')->nullable();
             $table->foreign('adresse_id')->references('id')->on('adresses')->onDelete('set null');
             $table->foreign('role_id')->references('id')->on('roles')->onDelete('set null');
-            $table->foreign('coatch_id')->references('id')->on('users');
+            $table->foreign('coach_id')->references('id')->on('users');
             $table->timestamps();
         });
 
@@ -36,5 +37,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('users');
+
     }
 };

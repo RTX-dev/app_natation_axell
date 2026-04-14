@@ -22,10 +22,10 @@ class UserSeeder extends Seeder
         ]);
 
         //crée 20 sportifs associer a un même coatch
-        $coatch = User::factory()->create(['role_id'=> Role::where('nom', 'Coach')->first()->id]);
+        $coach = User::factory()->create(['role_id'=> Role::where('nom', 'Coach')->first()->id]);
         User::factory()->count(10)->create([
             'role_id'=> Role::where('nom', 'Sportif')->first()->id,
-            'coatch_id' => $coatch->id
+            'coach_id' => $coach->id
         ])
         ;
     }

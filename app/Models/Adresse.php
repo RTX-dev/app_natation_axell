@@ -8,6 +8,6 @@ class Adresse extends Model
 {
     protected $table = 'adresses';
     protected $primaryKey = 'id';
-    protected $fillable = [ 'numero_rue', 'nom_voie', 'complement_adresse', 'code_postal', 'commune'];
+    protected $fillable = [ 'numero_rue', 'nom_voie', 'complement_adresse', 'code_postal', 'commune', 'latitude', 'longitude'];
     use HasFactory;
 }

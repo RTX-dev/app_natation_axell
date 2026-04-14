@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Commands;
+namespace Tests\Featurre;
 
 use App\Models\User;
 use App\Models\Role;

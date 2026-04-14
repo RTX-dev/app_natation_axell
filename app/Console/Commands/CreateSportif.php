@@ -14,7 +14,8 @@ class CreateSportif extends Command
      *
      * @var string
      */
-    protected $signature = 'create:sportif {name} {prenom} {email}';
+    protected $signature = 'create:sportif {nom} {prenom} {email}';
+
 
     /**
      * The console command description.
@@ -45,7 +46,7 @@ class CreateSportif extends Command
                 'name' => $name,
                 'prenom' => $prenom,
                 'email' => $email,
-                'password' => bcrypt('password'), // Mot de passe par défaut
+                'password' => 'password',
                 'role_id' => $sportifRole->id,
             ]);
 

@@ -15,6 +15,13 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @auth
+                        @if(Auth::user()->role && Auth::user()->role->nom === 'Coach')
+                            <x-nav-link :href="route('users.create')" :active="request()->routeIs('users.create')">
+                                {{ __('Ajouter un utilisateur') }}
+                            </x-nav-link>
+                        @endif
+                    @endauth
                 </div>
             </div>
 

@@ -10,6 +10,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ConnectionLogController;
 use App\Http\Controllers\JavascriptController;
+use App\Http\Controllers\AjouterUserController;
 
 
 Route::get('/', [WelcomeController::class, 'index']);
@@ -40,6 +41,13 @@ Route::post('/ajout-exercice', [ExerciceController::class, 'ajoutExercice']);
 
 Route::get('/ajout-programme', [ProgrammeController::class, 'formAjoutProgramme']);
 Route::post('/ajout-programme', [ProgrammeController::class, 'ajoutProgramme']);
+
+Route::get('/ajout-user', [UserController::class, 'formAjoutUser'])
+    ->middleware(['auth', 'verified'])
+    ->name('users.create');
+Route::post('/ajout-user', [UserController::class, 'ajoutUser'])
+    ->middleware(['auth', 'verified'])
+    ->name('users.store');
 
 Route::get('/modifier-programme/{id}', [ProgrammeController::class, 'formModifierProgramme']);
 Route::post('/modifier-programme', [ProgrammeController::class, 'ModifierProgramme']);

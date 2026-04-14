@@ -3,7 +3,6 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use App\Models\Role;
 
@@ -29,9 +28,9 @@ class UserFactory extends Factory
             'prenom' => $this->faker->lastname(),
             'email_verified_at' => now(),
             'email' => $this->faker->unique()->email(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => 'password',
             'role_id' => Role::where('nom', 'Sportif')->first()->id,
-            'coatch_id' => null,
+            'coach_id' => null,
 
         ];
     }

@@ -29,14 +29,13 @@ class CreateCoach extends Command
     public function handle()
     {
         $roles = Role::where('nom', 'coach')->get();
-        var_dump($roles);
         try{
             User::create([
                 'name' => 'Leroy',
                 'prenom' => 'Axel',
                 'email' => 'axel.leroy@mail.com',
-                'password' => bcrypt('password'),
-                'role_id' => 1, // Coach role
+                'password' => 'password',
+                'role_id' => Role::where('nom', 'Coach')->first()->id,
             ]);
             with(new TwoColumnDetail($this->getOutput()))->render(
                 '<fg=yellow;options=bold>COACH : </>' . 'Axel Leroy',

@@ -31,7 +31,6 @@ function AffichePosts(data) {
     document.getElementById("posts").innerHTML = html;
 }
 
-
 async function Chargeradresse() {
     let input = document.getElementById("input").value;
     if (input.length < 3) {
@@ -56,8 +55,9 @@ function AfficheAdresse(data) {
     document.getElementById("posts").innerHTML = html;
     LisenerAdresse();
 }
+
 function LisenerAdresse() {
-    document.getElementById("posts").addEventListener("click", function(event) {
+    document.getElementById("posts").addEventListener("click", function (event) {
         if (event.target.tagName === "DIV") {
             document.getElementById("input").value = event.target.textContent;
         }

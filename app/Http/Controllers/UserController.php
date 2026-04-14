@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Adresse;
 use App\Models\Programme;
 use App\Services\SportifService;
 
@@ -17,6 +20,108 @@ class UserController extends Controller
         $this->sportifService = $sportifService;
     }
 
+    /**
+     * Afficher le formulaire de création d'utilisateur
+     */
+    public function formAjoutUser()
+    {
+        return view('ajout-user');
+    }
+
+    /**
+     * Créer un nouvel utilisateur
+     */
+    public function ajoutUser(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'prenom' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email',
+            'numero_de_telephone' => 'nullable|string|max:20',
+            'password' => 'required|string|min:8|confirmed',
+            'role_id' => 'required|exists:roles,id',
+            'adresse' => 'nullable|string|max:255',
+            'complement_adresse' => 'nullable|string|max:39',
+        ]);
+
+        try {
+            // 1. Gérer l'adresse EN PREMIER (avant de créer le user)
+            $adresseId = null;
+
+            if (!empty($validated['adresse'])) {
+                $client = new \GuzzleHttp\Client();
+                $response = $client->get('https://api-adresse.data.gouv.fr/search/', [
+                    // ❌ Bug corrigé : urlencode() inutile, Guzzle le fait automatiquement
+                    'query' => ['q' => $validated['adresse'], 'limit' => 1]
+                ]);
+
+                $data = json_decode($response->getBody()->getContents(), true);
+
+                if (!empty($data['features'])) {
+                    $props = $data['features'][0]['properties'];
+                    $coords = $data['features'][0]['geometry']['coordinates'];
+
+                    if (!$this->addressExiste($props)) {
+                        $adresse = Adresse::create([
+                            'numero_rue' => $props['housenumber'] ?? '',
+                            'nom_voie' => $props['street'] ?? $props['name'] ?? '',
+                            'complement_adresse' => $validated['complement_adresse'] ?? null,
+                            'code_postal' => $props['postcode'] ?? '',
+                            'commune' => $props['city'] ?? '',
+                            'latitude' => $coords[1],
+                            'longitude' => $coords[0],
+                        ]);
+                    } else {
+                        // ❌ Bug corrigé : si l'adresse existe déjà, on la récupère
+                        $adresse = DB::table('adresses')
+                            ->where('numero_rue', $props['housenumber'] ?? '')
+                            ->where('nom_voie', $props['street'] ?? '')
+                            ->where('commune', $props['city'] ?? '')
+                            ->where('code_postal', $props['postcode'] ?? '')
+                            ->first();
+                    }
+
+                    $adresseId = $adresse->id;
+                }
+            }
+
+            // 2. Créer le user avec adresse_id directement
+            User::create([
+                'name' => $validated['name'],
+                'prenom' => $validated['prenom'],
+                'email' => $validated['email'],
+                'numero_de_telephone' => $validated['numero_de_telephone'] ?? null,
+                'password' => $validated['password'],
+                'role_id' => $validated['role_id'],
+                'adresse_id' => $adresseId, // ← lié directement à la création
+            ]);
+
+            Log::info('Nouvel utilisateur créé : ' . $validated['email']);
+
+            return redirect()->route('dashboard')
+                ->with('success', 'Utilisateur créé avec succès !');
+
+        } catch (\Exception $exception) {
+            Log::error('Erreur création utilisateur : ' . $exception->getMessage());
+            return redirect()->back()
+                ->with('error', 'Erreur lors de la création de l\'utilisateur !')
+                ->withInput();
+        }
+    }
+
+    /**
+     * Retourne true si l'adresse existe déjà en DB
+     */
+    private function addressExiste(array $adresse): bool
+    {
+        return DB::table('adresses')
+            ->where('numero_rue', $adresse['housenumber'] ?? '')
+            ->where('nom_voie', $adresse['street'] ?? '')
+            ->where('commune', $adresse['city'] ?? '')
+            ->where('code_postal', $adresse['postcode'] ?? '')
+            ->exists(); // ❌ Bug corrigé : exists() au lieu de get()->count() > 0
+    }
+
     public function formUserProgramme()
     {
         $programmes = Programme::all();
@@ -26,18 +131,11 @@ class UserController extends Controller
     public function ajoutUserProgramme(Request $request)
     {
         $values = $request->all();
-
         try {
-            // Tente de créer l'user
             User::create($values);
-
-            // Journalise les données si tout se passe bien
             Log::info('Données du formulaire : ', $values);
-
             return redirect('/user-programme')->with('success', 'User ajouté au programme !');
-
         } catch (\Exception $exception) {
-            // En cas d'erreur SQL ou autre
             Log::error($exception->getMessage());
             return redirect('/user-programme')->with('error', 'Erreur lors de l\'ajout !');
         }
@@ -49,12 +147,9 @@ class UserController extends Controller
     public function formAssignerCoach($id)
     {
         $sportif = User::with('role', 'coach')->findOrFail($id);
-
-        // Récupérer tous les coachs disponibles
-        $coachs = User::whereHas('role', function($query) {
+        $coachs = User::whereHas('role', function ($query) {
             $query->where('nom', 'Coach');
         })->get();
-
         return view('assigner-coach', compact('sportif', 'coachs'));
     }
 
@@ -63,20 +158,13 @@ class UserController extends Controller
      */
     public function assignerCoach(Request $request, $id)
     {
-        $request->validate([
-            'coach_id' => 'required|exists:users,id'
-        ]);
-
+        $request->validate(['coach_id' => 'required|exists:users,id']);
         try {
             $this->sportifService->assignerCoach($id, $request->coach_id);
-
-            return redirect()->route('dashboard')
-                ->with('success', 'Coach assigné avec succès !');
-
+            return redirect()->route('dashboard')->with('success', 'Coach assigné avec succès !');
         } catch (\Exception $exception) {
-            Log::error('Erreur lors de l\'assignation du coach : ' . $exception->getMessage());
-            return redirect()->back()
-                ->with('error', 'Erreur lors de l\'assignation du coach !');
+            Log::error('Erreur assignation coach : ' . $exception->getMessage());
+            return redirect()->back()->with('error', 'Erreur lors de l\'assignation du coach !');
         }
     }
 
@@ -87,14 +175,10 @@ class UserController extends Controller
     {
         try {
             $nom = $this->sportifService->supprimerSportif($id);
-
-            return redirect()->route('dashboard')
-                ->with('success', "Le sportif $nom a été supprimé avec succès !");
-
+            return redirect()->route('dashboard')->with('success', "Le sportif $nom a été supprimé avec succès !");
         } catch (\Exception $exception) {
-            Log::error('Erreur lors de la suppression du sportif : ' . $exception->getMessage());
-            return redirect()->back()
-                ->with('error', 'Erreur lors de la suppression du sportif !');
+            Log::error('Erreur suppression sportif : ' . $exception->getMessage());
+            return redirect()->back()->with('error', 'Erreur lors de la suppression du sportif !');
         }
     }
 
@@ -103,15 +187,9 @@ class UserController extends Controller
      */
     public function formAssignerProgrammes($id)
     {
-        // On récupère le sportif et ses programmes actuels
         $sportif = User::with('role', 'programmes')->findOrFail($id);
-
-        // On récupère TOUS les programmes disponibles pour les afficher dans la liste
         $programmes = Programme::with('exercices')->get();
-
-        // On crée un tableau simple des IDs des programmes que le sportif a DÉJÀ (pour pré-cocher les cases)
         $programmesAssignes = $sportif->programmes->pluck('id')->toArray();
-
         return view('assigner-programmes', compact('sportif', 'programmes', 'programmesAssignes'));
     }
 
@@ -120,25 +198,16 @@ class UserController extends Controller
      */
     public function assignerProgrammes(Request $request, $id)
     {
-        // 1. Validation : on vérifie que 'programmes' est un tableau d'IDs valides
         $request->validate([
             'programmes' => 'nullable|array',
             'programmes.*' => 'exists:programmes,id'
         ]);
-
         try {
-            // 2. Appel au Service : on lui donne l'ID du sportif et la liste des programmes cochés
             $this->sportifService->assignerProgrammes($id, $request->programmes);
-
-            // 3. Redirection avec succès
-            return redirect()->route('dashboard')
-                ->with('success', 'Programmes assignés avec succès !');
-
+            return redirect()->route('dashboard')->with('success', 'Programmes assignés avec succès !');
         } catch (\Exception $exception) {
-            // 4. Gestion d'erreur
-            Log::error('Erreur lors de l\'assignation des programmes : ' . $exception->getMessage());
-            return redirect()->back()
-                ->with('error', 'Erreur lors de l\'assignation des programmes !');
+            Log::error('Erreur assignation programmes : ' . $exception->getMessage());
+            return redirect()->back()->with('error', 'Erreur lors de l\'assignation des programmes !');
         }
     }
 }
