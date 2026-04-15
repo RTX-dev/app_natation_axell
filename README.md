@@ -7,7 +7,7 @@ Plateforme web permettant à un coach de gérer ses sportifs, créer des program
 - Gestion des comptes (Coach / Sportif)
 - Création et assignation de programmes d'entraînement
 - Bibliothèque d'exercices (type, durée, objectifs)
-- Assignation coach ↔ sportif
+- Assignation coach <-> sportif
 - Logs de connexion
 - Page de confidentialité / mentions légales
 
