@@ -126,7 +126,7 @@
             <div class="flex space-x-6 text-sm text-taupe">
                 <a href="#" class="hover:text-white transition-colors duration-150">À propos</a>
                 <a href="#" class="hover:text-white transition-colors duration-150">Contact</a>
-                <a href="#" class="hover:text-white transition-colors duration-150">Confidentialité</a>
+                <a href="{{ route('confidentialite') }}" class="hover:text-white transition-colors duration-150">Confidentialité</a>
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-taupe/20 text-center text-sm text-taupe">
