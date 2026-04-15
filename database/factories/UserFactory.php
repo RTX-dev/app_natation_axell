@@ -44,8 +44,13 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            // Nom de famille fictif (ex: "Dupont", "Martin")
-            'name'               => $this->faker->name(),
+            'name' => $this->faker->name(),
+            'prenom' => $this->faker->lastname(),
+            'email_verified_at' => now(),
+            'email' => $this->faker->unique()->email(),
+            'password' => 'password',
+            'role_id' => Role::firstOrCreate(['nom' => 'Sportif'])->id,
+            'coach_id' => null,
 
             // Prénom fictif (ex: "Jean", "Marie")
             // Note : faker->lastname() génère un nom de famille, pas un prénom

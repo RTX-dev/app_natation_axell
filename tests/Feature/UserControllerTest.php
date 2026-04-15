@@ -16,10 +16,11 @@ class UserControllerTest extends TestCase
     public function test_form_user_programme_affiche_la_vue_avec_les_programmes()
     {
         // Arrange : crée quelques programmes
+        $user = User::factory()->create();
         $programmes = Programme::factory()->count(3)->create();
 
         // Act : appelle la route
-        $response = $this->get('/user-programme');
+        $response = $this->actingAs($user)->get('/utilisateur-programme');
 
         // Assert : la vue et les données sont correctes
         $response->assertStatus(200);
@@ -32,19 +33,20 @@ class UserControllerTest extends TestCase
     /** @test */
     public function test_ajout_user_programme_succes()
     {
+        $user = User::factory()->create();
         $data = [
             'name' => 'Dupont',
             'prenom' => 'Axel',
             'email' => 'dupont@example.com',
-            'mot_de_passe' => 'secret123',
+            'password' => 'secret123',
             'numero_de_telephone' => '0601020304',
             'adresse_id' => null,
             'role_id' => null,
         ];
 
-        $response = $this->post('/user-programme', $data);
+        $response = $this->actingAs($user)->post('/utilisateur-programme', $data);
 
-        $response->assertRedirect('/user-programme');
+        $response->assertRedirect('/utilisateur-programme');
         $response->assertSessionHas('success', 'User ajouté au programme !');
         $this->assertDatabaseHas('users', ['email' => 'dupont@example.com']);
     }
@@ -53,19 +55,15 @@ class UserControllerTest extends TestCase
     /** @test */
     public function test_ajout_user_programme_erreur_log()
     {
-        // Simule une erreur sur create()
-        $this->mock(User::class, function ($mock) {
-            $mock->shouldReceive('create')->andThrow(new \Exception('Erreur test'));
-        });
-
+        $user = User::factory()->create();
+        // Données invalides (name manquant → DB constraint → exception → redirect error)
         $data = [
-            'nom' => 'Erreur',
             'email' => 'erreur@example.com',
         ];
 
-        $response = $this->post('/user-programme', $data);
+        $response = $this->actingAs($user)->post('/utilisateur-programme', $data);
 
-        $response->assertRedirect('/user-programme');
+        $response->assertRedirect('/utilisateur-programme');
         $response->assertSessionHas('error', 'Erreur lors de l\'ajout !');
     }
 }

@@ -23,21 +23,23 @@ use Illuminate\Database\Eloquent\Model;
  */
 class ConnectionLog extends Model
 {
-    // Note : 'use HasFactory' doit être en majuscule (HasFactory), pas 'hasFactory' minuscule
-    // Il y a un bug de casse ici dans le code original (hasFactory vs HasFactory)
     use HasFactory;
 
-    protected $table = 'connection_logs'; // Nom de la table BDD
+    protected $table = 'connectionlog';
 
     /**
      * Champs autorisés pour le mass-assignment.
      * Tous les champs métier du log sont remplissables.
      */
     protected $fillable = [
-        'user_id',     // Clé étrangère vers users.id
-        'ip_address',  // Ex: "192.168.1.1" ou "::1" en local
-        'login_time',  // Timestamp de connexion
-        'logout_time', // Timestamp de déconnexion (null si encore connecté)
-        'status',      // Statut de la session
+        'user_id',
+        'action',
+        'ip_address',
+        'description',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

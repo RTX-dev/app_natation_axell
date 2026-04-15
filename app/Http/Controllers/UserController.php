@@ -214,10 +214,10 @@ class UserController extends Controller
         try {
             User::create($values);
             Log::info('Données du formulaire : ', $values);
-            return redirect('/user-programme')->with('success', 'User ajouté au programme !');
+            return redirect('/utilisateur-programme')->with('success', 'User ajouté au programme !');
         } catch (\Exception $exception) {
             Log::error($exception->getMessage());
-            return redirect('/user-programme')->with('error', 'Erreur lors de l\'ajout !');
+            return redirect('/utilisateur-programme')->with('error', 'Erreur lors de l\'ajout !');
         }
     }
 
