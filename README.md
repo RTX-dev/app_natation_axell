@@ -1,69 +1,208 @@
-# Natation app
-Application, de suivi sportif à distance.
+# DeepBlue — Application de suivi d'entraînement natation
 
-- l'entraîneur peut ajouter des exercices, des programmes, et le sportif a son emploi du temps pour faire ses exercices.
+Plateforme web permettant à un coach de gérer ses sportifs, créer des programmes d'entraînement et suivre les performances. Les sportifs accèdent à leurs séances et peuvent enregistrer leurs résultats.
+
+## Fonctionnalités
+
+- Gestion des comptes (Coach / Sportif)
+- Création et assignation de programmes d'entraînement
+- Bibliothèque d'exercices (type, durée, objectifs)
+- Assignation coach ↔ sportif
+- Logs de connexion
+- Page de confidentialité / mentions légales
+
+---
 
 ## Prérequis
-- PHP 8.1 ou supérieur
-- Composer
-- Xdebug
 
-# Instalation
- 1 . Cloner le dépot: 
-```sh
+| Outil | Version minimale |
+|---|---|
+| PHP | 8.2+ |
+| Composer | 2.x |
+| Node.js | 18+ |
+| npm | 9+ |
+| MySQL | 8.0+ |
+
+---
+
+## Installation
+
+### 1. Cloner le dépôt
+
+```bash
 git clone https://github.com/axelleroy/NatationApp.git
+cd NatationApp
 ```
 
-2 . Installer les dépendances PHP: 
-```sh
-user composer install
+### 2. Installer les dépendances PHP
+
+```bash
+composer install
 ```
-3 . Copier le fichier d'environnement:
-```sh
+
+### 3. Installer les dépendances JavaScript
+
+```bash
+npm install
+```
+
+### 4. Configurer l'environnement
+
+```bash
 cp .env.example .env
+php artisan key:generate
 ```
 
-4 . Configurer la base de données dans le fichier .env :
-```php
+Ouvrir `.env` et renseigner les informations de la base de données :
+
+```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=nom_de_votre_base
-DB_USERNAME=votre_user
+DB_DATABASE=appnatation
+DB_USERNAME=votre_utilisateur
 DB_PASSWORD=votre_mot_de_passe
 ```
 
-5 . Lancer le serveur de développement :
-```sh
-php artisan serv
-```
-# Tests
-pour lancer les teste en ligne de comande 
-```sh
-php ./vendor/bin/phpunit --coverage-html document/phpunit
-```
-#### vérifier que Xdebug est présent d'abord !
+### 5. Créer la base de données
 
-## Sous Linux 
-```sh
-php -i | grep xdebug
-```
-Si la commande n'indique rien installer xdebug
+Se connecter à MySQL et créer la base :
 
-### Instalation xdebug : 
-```sh
-Sudo apt install xdebug
+```sql
+CREATE DATABASE appnatation CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
-Modifier le fichier php.init
-```sh
-sudo nano /etc/php/8.4/cli/conf.d/20-xdebug.ini
+
+### 6. Lancer les migrations et les seeders
+
+```bash
+php artisan migrate --seed
 ```
-Ajouter les lignes
+
+Cela crée toutes les tables et insère les données de base (rôles, exercices, programmes, utilisateurs de démonstration).
+
+### 7. Créer le compte coach principal
+
+```bash
+php artisan create:coach
+```
+
+Cette commande crée le compte administrateur/coach par défaut.
+
+### 8. Compiler les assets (CSS / JS)
+
+Pour le développement (avec hot reload) :
+
+```bash
+npm run dev
+```
+
+Pour la production :
+
+```bash
+npm run build
+```
+
+### 9. Lancer le serveur de développement
+
+```bash
+php artisan serve
+```
+
+L'application est accessible sur [http://localhost:8000](http://localhost:8000).
+
+---
+
+## Lancer les tests
+
+Les tests utilisent **SQLite en mémoire** — aucune configuration de base de données supplémentaire n'est nécessaire.
+
+```bash
+php artisan test
+```
+
+Pour un rapport de couverture de code (nécessite Xdebug) :
+
+```bash
+php artisan test --coverage
+```
+
+Ou avec PHPUnit directement :
+
+```bash
+php ./vendor/bin/phpunit --coverage-html reports/coverage
+```
+
+### Installer Xdebug (pour la couverture)
+
+**macOS (Homebrew)**
+```bash
+pecl install xdebug
+```
+
+Ajouter dans `php.ini` :
 ```ini
 zend_extension=xdebug.so
 xdebug.mode=develop,coverage
-````
-## Sous MAC @TODO
+```
 
-## Sous Windows #TODO
+**Linux (Ubuntu/Debian)**
+```bash
+sudo apt install php-xdebug
+sudo nano /etc/php/8.x/cli/conf.d/20-xdebug.ini
+```
 
+Ajouter :
+```ini
+zend_extension=xdebug.so
+xdebug.mode=develop,coverage
+```
+
+**Windows**
+
+Télécharger le `.dll` correspondant à votre version PHP sur [xdebug.org](https://xdebug.org/download) et l'ajouter dans `php.ini` :
+```ini
+zend_extension=C:\path\to\php_xdebug.dll
+xdebug.mode=develop,coverage
+```
+
+---
+
+## Structure du projet
+
+```
+app/
+├── Console/Commands/     # Commandes Artisan (create:coach)
+├── Http/
+│   ├── Controllers/      # Logique métier
+│   └── Requests/         # Validation des formulaires
+├── Models/               # Modèles Eloquent
+└── Services/             # Services (SportifService)
+
+database/
+├── factories/            # Factories pour les tests
+├── migrations/           # Schéma de la base de données
+└── seeders/              # Données initiales
+
+resources/views/          # Templates Blade
+routes/web.php            # Définition des routes
+tests/                    # Tests Feature et Unit
+```
+
+---
+
+## Variables d'environnement principales
+
+| Variable | Description | Valeur par défaut |
+|---|---|---|
+| `APP_ENV` | Environnement (`local`, `production`) | `local` |
+| `APP_DEBUG` | Affichage des erreurs détaillées | `true` |
+| `DB_CONNECTION` | Driver de base de données | `mysql` |
+| `DB_PORT` | Port MySQL | `3306` |
+| `SESSION_DRIVER` | Driver de session | `database` |
+| `QUEUE_CONNECTION` | Driver de file d'attente | `database` |
+
+---
+
+## Licence
+
+Projet réalisé dans un cadre pédagogique. Tous droits réservés © {{ date('Y') }} Axel Leroy.
