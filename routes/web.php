@@ -15,6 +15,10 @@ use App\Http\Controllers\AjouterUserController;
 
 Route::get('/', [WelcomeController::class, 'index']);
 
+Route::get('/confidentialite', function () {
+    return view('confidentialite');
+})->name('confidentialite');
+
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified', 'role.redirect'])
     ->name('dashboard');
