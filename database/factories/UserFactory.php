@@ -29,7 +29,7 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'email' => $this->faker->unique()->email(),
             'password' => 'password',
-            'role_id' => Role::where('nom', 'Sportif')->first()->id,
+            'role_id' => Role::firstOrCreate(['nom' => 'Sportif'])->id,
             'coach_id' => null,
 
         ];

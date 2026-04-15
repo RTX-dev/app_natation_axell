@@ -16,12 +16,8 @@ class ExerciceRequestTest extends TestCase
 
         // Laravel doit renvoyer des erreurs pour les champs obligatoires
         $response->assertSessionHasErrors([
-            'nom_programme',
-            'nom_athlete',
-            'date_debut',
-            'date_fin',
+            'nom_exercice',
             'type_exercice',
-            'objectifs',
         ]);
     }
 }

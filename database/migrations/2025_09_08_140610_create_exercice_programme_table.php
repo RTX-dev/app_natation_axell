@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('exercice_programme', function (Blueprint $table){
             $table->id();
             $table->integer('ordre')->nullable();
-            $table->integer('duree_proposee');
+            $table->integer('duree_proposee')->nullable();
             $table->dateTime('heure_debut')->nullable();
             $table->integer('duree_effectuee')->nullable();
             $table->foreignId('programme_id')->constrained('programmes');

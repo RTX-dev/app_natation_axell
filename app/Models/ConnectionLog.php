@@ -7,18 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class ConnectionLog extends Model
 {
-use hasFactory;
+    use HasFactory;
 
-    protected $table = 'connection_logs';
+    protected $table = 'connectionlog';
 
     protected $fillable = [
         'user_id',
+        'action',
         'ip_address',
-        'login_time',
-        'logout_time',
-        'status',
+        'description',
     ];
 
-    
-
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
