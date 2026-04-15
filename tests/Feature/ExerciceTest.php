@@ -19,6 +19,7 @@ class ExerciceTest extends TestCase
         $data = [
             'nom_exercice' => 'Pompes',
             'description' => 'Exercice pour le haut du corps',
+            'type_exercice' => 'endurance',
         ];
 
         $exercice = Exercice::create($data);

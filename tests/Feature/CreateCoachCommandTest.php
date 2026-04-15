@@ -17,7 +17,7 @@ class CreateCoachCommandTest extends TestCase
     public function test_command_creates_coach_successfully()
     {
         // Créer le rôle Coach avec le modèle Role
-        Role::factory()->create([
+        Role::create([
             'id' => 1,
             'nom' => 'Coach'
         ]);
@@ -51,7 +51,7 @@ class CreateCoachCommandTest extends TestCase
     public function test_command_handles_existing_coach()
     {
         // Créer le rôle Coach avec le modèle Role
-        Role::factory()->create([
+        Role::create([
             'id' => 1,
             'nom' => 'Coach'
         ]);

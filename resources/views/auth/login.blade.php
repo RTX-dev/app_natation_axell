@@ -72,7 +72,7 @@
 
                         <!-- Submit -->
                         <button
-                            type="submit"
+                            type="submit" onclick="logclic()"
                             class="w-full px-5 py-[10px] bg-navy text-white font-medium text-sm rounded-lg hover:bg-opacity-90 focus:outline-none focus:shadow-[0_0_0_3px_rgba(16,37,66,0.2)] transition-colors duration-150 flex items-center justify-center"
                         >
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

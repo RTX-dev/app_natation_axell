@@ -26,6 +26,7 @@ return new class extends Migration
             $table->foreign('adresse_id')->references('id')->on('adresses')->onDelete('set null');
             $table->foreign('role_id')->references('id')->on('roles')->onDelete('set null');
             $table->foreign('coach_id')->references('id')->on('users');
+            $table->rememberToken();
             $table->timestamps();
         });
 

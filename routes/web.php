@@ -37,10 +37,10 @@ Route::post('/ajout-adresse', [AdresseController::class, 'ajoutAdresse'])
     ->name('adresses.store');
 
 Route::get('/ajout-exercice', [ExerciceController::class, 'formAjoutExercice']);
-Route::post('/ajout-exercice', [ExerciceController::class, 'ajoutExercice']);
+Route::post('/ajout-exercice', [ExerciceController::class, 'ajoutExercice'])->name('exercices.store');
 
 Route::get('/ajout-programme', [ProgrammeController::class, 'formAjoutProgramme']);
-Route::post('/ajout-programme', [ProgrammeController::class, 'ajoutProgramme']);
+Route::post('/ajout-programme', [ProgrammeController::class, 'ajoutProgramme'])->name('programmes.store');
 
 Route::get('/ajout-user', [UserController::class, 'formAjoutUser'])
     ->middleware(['auth', 'verified'])
@@ -52,8 +52,8 @@ Route::post('/ajout-user', [UserController::class, 'ajoutUser'])
 Route::get('/modifier-programme/{id}', [ProgrammeController::class, 'formModifierProgramme']);
 Route::post('/modifier-programme', [ProgrammeController::class, 'ModifierProgramme']);
 
-Route::get('/utilisateur-programme', [UserController::class, 'formUtilisateurProgramme']);
-Route::post('/utilisateur-programme', [UserController::class, 'ajoutUtilisateurProgramme']);
+Route::get('/utilisateur-programme', [UserController::class, 'formUserProgramme']);
+Route::post('/utilisateur-programme', [UserController::class, 'ajoutUserProgramme']);
 
 Route::get('/assigner-coach/{sportif}', [UserController::class, 'formAssignerCoach'])
     ->middleware(['auth', 'verified'])
