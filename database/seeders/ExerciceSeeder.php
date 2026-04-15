@@ -1,18 +1,46 @@
 <?php
 
 namespace Database\Seeders;
+
 use App\Models\Exercice;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\DB; // Facade DB pour les instructions SQL brutes
 
+/**
+ * ExerciceSeeder — Crée les exercices de natation réels de l'application
+ *
+ * Contrairement à ExerciceFactory (données aléatoires), ce seeder insère
+ * des exercices réalistes avec de vraies descriptions de natation.
+ * Ces exercices sont ensuite utilisés par ProgrammeSeeder pour composer les programmes.
+ *
+ * Processus :
+ * 1. Vide la table 'exercices' (truncate)
+ * 2. Insère 8 exercices réels de natation
+ *
+ * Types d'exercices présents :
+ * - endurance  : longues distances à allure modérée
+ * - technique  : travail sur la forme des mouvements
+ * - vitesse    : sprints courts à intensité maximale
+ * - fractionné : intervalles travail/récupération
+ *
+ * Appelé depuis DatabaseSeeder avant ProgrammeSeeder.
+ */
 class ExerciceSeeder extends Seeder
 {
     public function run(): void
     {
+        // Désactive les FK pour pouvoir vider la table sans erreur de contrainte
+        // (la table exercice_programme référence exercices.id)
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+
+        // Vide complètement la table et remet l'auto-increment à 1
         Exercice::truncate();
+
+        // Réactive les FK
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
+        // Tableau des exercices à insérer
+        // Chaque exercice a : nom, type et une description détaillée pour les sportifs
         $exercices = [
             [
                 'nom_exercice' => 'Gainage planche',
@@ -56,6 +84,8 @@ class ExerciceSeeder extends Seeder
             ],
         ];
 
+        // Insère chaque exercice un par un via Eloquent
+        // Eloquent utilise le $fillable du modèle pour sécuriser l'insertion
         foreach ($exercices as $exercice) {
             Exercice::create($exercice);
         }
