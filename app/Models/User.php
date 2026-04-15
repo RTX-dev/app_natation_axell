@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory; // Trait pour utiliser les factories (données de test)
-use Illuminate\Foundation\Auth\User as Authenticatable; // Classe de base Laravel pour les modèles authentifiables
-use Illuminate\Support\Facades\Hash;                    // Facade Hash pour le hachage bcrypt des mots de passe
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 use App\Models\Role;
 use App\Models\Programme;
 use App\Models\Adresse;
@@ -25,7 +26,7 @@ use App\Models\Adresse;
  */
 class User extends Authenticatable
 {
-    use HasFactory; // Active la méthode User::factory() pour générer des données de test
+    use HasFactory, Notifiable;
 
     protected $table      = 'users';       // Nom explicite de la table (Laravel le déduit automatiquement, mais ici c'est clair)
     protected $primaryKey = 'id';          // Clé primaire (défaut Laravel, déclaré pour clarté)
